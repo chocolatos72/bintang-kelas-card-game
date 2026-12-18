@@ -1,0 +1,154 @@
+/* Bintang Kelas — warm classroom table, green chalkboard, bright neat cards. */
+* { box-sizing: border-box; margin: 0; font-family: "Trebuchet MS", Verdana, sans-serif; }
+body { background: #5b3a1e; display: flex; justify-content: center; }
+#board {
+  position: relative; width: 1280px; height: 800px; overflow: hidden;
+  background: linear-gradient(rgba(43,26,10,.34), rgba(43,26,10,.52)), url("../assets/bg-classroom.jpg") center / cover no-repeat;
+  border: 10px solid #4a2d14;
+  box-shadow: inset 0 0 120px rgba(0,0,0,.55);
+}
+#chalkboard {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  width: 560px; padding: 6px 0 8px; text-align: center;
+  background: linear-gradient(rgba(31,92,64,.92), rgba(20,64,44,.92));
+  border: 6px solid #b8860b; border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35);
+}
+#chalk-title {
+  font-size: 34px; font-weight: 900; letter-spacing: 3px;
+  background: linear-gradient(#fff3b0, #ffd23f 55%, #d99400);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#chalk-sub { color: #cfe8d8; font-size: 16px; margin-top: 2px; }
+.zone { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 18px; padding: 0 26px; }
+#enemy-zone { top: 128px; }
+#player-zone { bottom: 18px; }
+.fighter {
+  width: 218px; flex: none; text-align: center;
+  background: linear-gradient(#fffdf4, #ffedbe); border: 4px solid #b8860b;
+  border-radius: 18px; padding: 8px 14px 10px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.55), inset 0 1px 0 #fff;
+}
+.fighter .portrait {
+  width: 92px; height: 92px; object-fit: cover; border-radius: 50%;
+  border: 4px solid #ffd23f; box-shadow: 0 4px 10px rgba(0,0,0,.45);
+}
+.fighter .name { font-size: 21px; font-weight: 900; color: #4a2d14; letter-spacing: 1px; }
+.hpbar { height: 22px; background: #d8c9ae; border: 2px solid #4a2d14; border-radius: 11px; overflow: hidden; margin: 6px 0 4px; }
+.hpfill { height: 100%; background: linear-gradient(#7ee08a, #2e9e4f); transition: width .5s; }
+.hpfill.low { background: linear-gradient(#ffb199, #e05252); }
+.fighter .stats { font-size: 19px; font-weight: 800; color: #333; }
+.fighter .shield { color: #17603e; }
+.hand { display: flex; gap: 14px; flex: 1; justify-content: center; }
+.card {
+  position: relative; width: 148px; height: 208px; flex: none;
+  border-radius: 16px; border: 4px solid #fff; padding: 10px;
+  color: #fff; user-select: none; transition: transform .18s;
+  box-shadow: 0 10px 20px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.55), inset 0 -14px 22px rgba(0,0,0,.35);
+}
+.card::after {
+  content: ""; position: absolute; inset: 5px; border-radius: 12px; pointer-events: none;
+  border: 2px solid rgba(255,255,255,.45);
+  background: linear-gradient(115deg, rgba(255,255,255,.28), transparent 42%);
+}
+.card.suit-bintang { border-color: #ffd23f; box-shadow: 0 10px 22px rgba(0,0,0,.55), 0 0 18px rgba(255,210,63,.65), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -14px 22px rgba(0,0,0,.35); }
+#player-hand .card { cursor: pointer; }
+#player-hand .card:hover { transform: translateY(-16px) scale(1.05); }
+.card.playable { animation: glowpulse 1.4s ease-in-out infinite; }
+@keyframes glowpulse {
+  0%, 100% { box-shadow: 0 10px 20px rgba(0,0,0,.55), 0 0 6px rgba(255,210,63,.35), inset 0 2px 0 rgba(255,255,255,.55), inset 0 -14px 22px rgba(0,0,0,.35); }
+  50% { box-shadow: 0 12px 24px rgba(0,0,0,.55), 0 0 26px rgba(255,210,63,.95), inset 0 2px 0 rgba(255,255,255,.55), inset 0 -14px 22px rgba(0,0,0,.35); }
+}
+.card.disabled { filter: grayscale(.75) brightness(.72); cursor: default; }
+.card .cost {
+  position: absolute; top: -14px; left: -14px; width: 52px; height: 52px;
+  background: #ffd23f; color: #6b4a00; border: 4px solid #fff; border-radius: 50%;
+  font-size: 30px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,.4);
+}
+.card .icon { font-size: 46px; text-align: center; line-height: 1.1; text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.card .suit { text-align: center; font-size: 15px; font-weight: 900; letter-spacing: 2px; }
+.card .cname { text-align: center; font-size: 19px; font-weight: 900; margin-top: 2px; }
+.card .power { text-align: center; font-size: 42px; font-weight: 900; line-height: 1.05; text-shadow: 0 3px 0 rgba(0,0,0,.3); }
+.card .ctext { text-align: center; font-size: 15px; font-weight: 700; background: rgba(255,255,255,.92); color: #333; border-radius: 8px; padding: 3px 2px; }
+.card.back {
+  background: repeating-linear-gradient(45deg, #31517d 0 14px, #274366 14px 28px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px; color: #ffd23f;
+}
+#middle { position: absolute; top: 372px; left: 0; right: 0; display: flex; align-items: center; gap: 22px; padding: 0 26px; }
+#played-slot { width: 218px; flex: none; display: flex; justify-content: center; min-height: 150px; }
+#played-slot .card { width: 112px; height: 156px; animation: slam .35s ease-out; }
+#played-slot .card .icon { font-size: 40px; }
+#played-slot .card .power { font-size: 34px; }
+#played-slot .card .cname { font-size: 15px; }
+#played-slot .card .ctext { display: none; }
+@keyframes slam { from { transform: translateY(-70px) scale(1.35) rotate(-6deg); } to { transform: none; } }
+#log {
+  flex: 1; text-align: center; font-size: 27px; font-weight: 900; color: #fff8ea;
+  text-shadow: 0 2px 0 rgba(0,0,0,.55); background: rgba(0,0,0,.28);
+  border-radius: 14px; padding: 14px 10px;
+}
+#score-box {
+  width: 218px; flex: none; text-align: center; background: #fff8ea;
+  border: 4px solid #4a2d14; border-radius: 16px; padding: 10px;
+  font-size: 21px; font-weight: 900; color: #4a2d14;
+}
+#end-turn {
+  position: absolute; right: 26px; top: 112px; font-size: 20px; font-weight: 900;
+  background: #ffd23f; color: #6b4a00; border: 4px solid #4a2d14; border-radius: 14px;
+  padding: 12px 20px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,.4);
+}
+#end-turn:hover { background: #ffe066; }
+#overlay {
+  position: absolute; inset: 0; display: none; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px; text-align: center;
+  background: linear-gradient(rgba(24,32,20,.55), rgba(24,32,20,.78)), url("../assets/bg-classroom.jpg") center / cover no-repeat;
+  color: #fffbe8; z-index: 5; overflow: hidden;
+}
+#overlay.show { display: flex; }
+#overlay h1 { font-size: 96px; font-weight: 900; letter-spacing: 4px; text-shadow: 0 6px 0 rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.6); }
+#overlay h1.gold {
+  background: linear-gradient(#fff3b0, #ffd23f 45%, #d99400);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 5px 0 rgba(90,55,0,.75)) drop-shadow(0 10px 22px rgba(0,0,0,.55));
+}
+#overlay .versus { display: flex; align-items: center; gap: 26px; }
+#overlay .versus img, #overlay .hero {
+  width: 208px; height: 208px; object-fit: cover; border-radius: 50%;
+  border: 6px solid #ffd23f; box-shadow: 0 14px 34px rgba(0,0,0,.65);
+}
+#overlay .vs {
+  font-size: 64px; font-weight: 900; color: #fff; width: 104px; height: 104px; flex: none;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a5c, #d63c2f); border: 5px solid #fff;
+  box-shadow: 0 10px 24px rgba(0,0,0,.6); text-shadow: 0 3px 0 rgba(0,0,0,.35);
+}
+#overlay p {
+  font-size: 26px; font-weight: 700; max-width: 880px; line-height: 1.45;
+  background: rgba(20,26,16,.55); border-radius: 16px; padding: 12px 22px;
+}
+#overlay .particle {
+  position: absolute; top: -50px; color: #ffd23f; pointer-events: none;
+  text-shadow: 0 0 14px rgba(255,210,63,.9); animation: starfall 2.6s linear infinite;
+}
+@keyframes starfall {
+  from { transform: translateY(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  to { transform: translateY(880px) rotate(300deg); opacity: .15; }
+}
+#overlay button {
+  font-size: 30px; font-weight: 900; background: #ffd23f; color: #6b4a00;
+  border: 5px solid #fff; border-radius: 18px; padding: 14px 44px; cursor: pointer;
+}
+#floaters { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.floater {
+  position: absolute; font-size: 72px; font-weight: 900; color: #ff3b30;
+  -webkit-text-stroke: 2px #fff;
+  text-shadow: 0 4px 0 #7a0d08, 0 8px 18px rgba(0,0,0,.65);
+  animation: floatup 1.1s ease-out forwards;
+}
+.floater.good { color: #2e9e4f; }
+@keyframes floatup { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-90px); opacity: 0; } }
+.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
