@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bintang Kelas — Duel Kartu Guru vs Murid Bandel</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="board">
+  <div id="chalkboard">
+    <div id="chalk-title">★ BINTANG KELAS ★</div>
+    <div id="chalk-sub">Duel kartu Guru melawan Murid Bandel</div>
+  </div>
+
+  <section id="enemy-zone" class="zone">
+    <div class="fighter" id="enemy-fighter"></div>
+    <div class="hand" id="enemy-hand"></div>
+  </section>
+
+  <section id="middle">
+    <div id="played-slot"></div>
+    <div id="log"></div>
+    <div id="score-box"></div>
+    <button id="end-turn">SELESAI GILIRAN ▸</button>
+  </section>
+
+  <section id="player-zone" class="zone">
+    <div class="fighter" id="player-fighter"></div>
+    <div class="hand" id="player-hand"></div>
+  </section>
+
+  <div id="overlay"></div>
+  <div id="floaters"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
